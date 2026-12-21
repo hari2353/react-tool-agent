@@ -58,6 +58,10 @@ def _floordiv(a: float, b: float) -> float:
     return a // b
 
 
+def _round(x: float, ndigits: float = 0) -> float:
+    return float(round(x, int(ndigits)))
+
+
 _OPS: dict[type[ast.operator], Callable[[float, float], float]] = {
     ast.Add: _add,
     ast.Sub: _sub,
@@ -74,7 +78,7 @@ _BINOPS: dict[str, Callable[..., float]] = {
     "log10": math.log10,
     "exp": math.exp,
     "abs": lambda x: abs(x),
-    "round": lambda x, ndigits=0: round(x, int(ndigits)),
+    "round": _round,
 }
 
 _MULTIOPS: dict[str, Callable[..., float]] = {
